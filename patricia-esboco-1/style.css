@@ -364,6 +364,9 @@ html.pista-on .pista .cartao-texto{flex:none;padding:12px 10px 4px;gap:4px}
   .j-fechar{right:10px;top:-12px}
   .janela.com-post .j-caixa{grid-template-rows:minmax(0,58svh) minmax(0,1fr)}
 }
+/* janela do imóvel: botões sempre à vista */
+.janela.imovel-aberto .j-acoes{position:sticky;bottom:calc(-1 * clamp(16px,2.6vw,30px));background:var(--papel);padding:10px 4px 14px;margin:auto -4px calc(-1 * clamp(16px,2.6vw,30px) + 6px);z-index:2;box-shadow:0 -12px 14px -12px rgba(36,23,19,.35)}
+.janela.imovel-aberto .j-corpo h2{font-size:clamp(1.35rem,2.1vw,1.75rem)}
 html.travado{overflow:hidden}
 html:not(.js) .det[hidden]{display:block!important}
 html:not(.js) .menu{visibility:visible;opacity:1}

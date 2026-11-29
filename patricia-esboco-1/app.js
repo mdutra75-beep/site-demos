@@ -11,6 +11,7 @@
   const metros = m => m >= 1000 ? (m / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' km' : m + ' m';
   const local = x => [x.b, x.cd && x.cd !== x.b ? x.cd : ''].filter(Boolean).join(' · ') || 'Itapoá';
   const ZAPSVG = $('.flutua').innerHTML;
+  const sufixo = x => !x.p ? '' : x.f === 'alugar' ? '<small> /mês</small>' : x.f === 'temporada' ? '<small> /diária</small>' : '';
   let lenis;
 
   $$('[data-zap]').forEach(a => { a.href = zap(a.dataset.zap); a.target = '_blank'; a.rel = 'noopener'; });
@@ -100,7 +101,7 @@
   ].filter(Boolean);
 
   const cartaoImovel = x => {
-    const selos = [x.st && `<span class="status">${esc(x.st)}</span>`, x.l && '<span>Lançamento</span>', x.m && `<span class="mar-selo">${metros(x.m)} do mar</span>`].filter(Boolean).join('');
+    const selos = [x.st && `<span class="status">${esc(x.st)}</span>`, x.l && '<span>Lançamento</span>', x.m && `<span class="mar-selo">${x.m <= 10 ? 'Frente mar' : metros(x.m) + ' do mar'}</span>`].filter(Boolean).join('');
     return `<article class="cartao imovel moldura" data-abre data-grupo="imoveis" data-ref="${esc(x.r)}">
       <div class="cartao-foto"><img src="${esc(x.img)}" alt="${esc(x.t)}" loading="lazy" decoding="async">
         <div class="selos">${selos}</div>
@@ -108,7 +109,7 @@
         ${x.n > 1 ? `<button type="button" class="troca ant" aria-label="Foto anterior">‹</button><button type="button" class="troca prox" aria-label="Próxima foto">›</button><span class="contador">1/${x.n}</span>` : ''}
       </div>
       <div class="cartao-texto"><p class="etiqueta">${esc(x.tp)} · Ref. ${esc(x.r)}</p>
-        <p class="preco">${reais(x.p)}${x.f === 'alugar' && x.p ? '<small> /mês</small>' : ''}</p>
+        <p class="preco">${reais(x.p)}${sufixo(x)}</p>
         <h3>${esc(x.t)}</h3><p class="local">📍 ${esc(local(x))}</p>
         <ul class="ficha">${fichaDe(x).map(i => `<li>${i}</li>`).join('')}</ul>
         <div class="acoes"><button type="button" class="mais">Ver o imóvel <span aria-hidden="true">→</span></button>
@@ -338,14 +339,14 @@
     janela.classList.add('imovel-aberto');
     $('#j-tag').textContent = `${x.tp} · ${local(x)} · Ref. ${x.r}`;
     $('#j-titulo').textContent = x.t;
-    const preco = `<p class="preco">${reais(x.p)}${x.f === 'alugar' && x.p ? '<small> /mês</small>' : ''}</p>`;
+    const preco = `<p class="preco">${reais(x.p)}${sufixo(x)}</p>`;
     $('#j-texto').innerHTML = preco + '<p>Carregando os detalhes…</p>';
     poeFotos([[x.img, '']]);
     carrega(x.r).then(d => {
       if (vez !== pedido) return;
       poeFotos(d.fotos);
       const resumo = tabela([['Quartos', x.q || ''], ['Suítes', x.s || ''], ['Banheiros', x.wc || ''], ['Vagas', x.v || ''],
-        ['Área', x.a ? x.a.toLocaleString('pt-BR') + ' m²' : ''], ['Terreno', x.tr ? x.tr.toLocaleString('pt-BR') + ' m²' : ''], ['Do mar', x.m ? metros(x.m) : ''],
+        ['Área', x.a ? x.a.toLocaleString('pt-BR') + ' m²' : ''], ['Terreno', x.tr ? x.tr.toLocaleString('pt-BR') + ' m²' : ''], ['Do mar', !x.m ? '' : x.m <= 10 ? 'Frente mar' : metros(x.m)],
         ['Estágio', x.e], ['Mobília', x.mb], ['Entrega', d.entrega], ['Ano', d.ano], ['Bairro', x.b]]);
       const grupos = d.grupos.map(([n, its]) => `<h4>${esc(n)}</h4><ul class="etiquetas">${its.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('');
       const onde = d.lat ? `<iframe title="Mapa do imóvel" loading="lazy" src="https://www.google.com/maps?q=${d.lat},${d.lng}&z=15&hl=pt-BR&output=embed"></iframe>

@@ -202,7 +202,7 @@
     gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.closest('.cartao'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  $$('#porque .cartao').forEach((c, i) => entre(c, { y: 90 + (i % 3) * 50, rotate: (i % 3 - 1) * 4 }, { clearProps: '' }));
+  $$('#porque .cartao').forEach((c, i) => entre(c, innerWidth <= 640 ? { x: (i % 2 ? 1 : -1) * 60 } : { y: 90 + (i % 3) * 50, rotate: (i % 3 - 1) * 4 }, { clearProps: '' }));
   $$('.passo').forEach((p, i) => {
     const lado = matchMedia('(max-width:900px)').matches ? 1 : (i % 2 ? 1 : -1);
     entre($('.cartao', p), { x: lado * 90, rotate: lado * 3 }, {}, { trigger: p });

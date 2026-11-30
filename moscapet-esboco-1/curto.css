@@ -1,0 +1,86 @@
+/* Celular curto (aprovado em 30/11/2026): as seções que continuam na vertical ficam compactas.
+   As que passam para o lado (data-lado, ver lado.js) não mudam. */
+@media (max-width:640px){
+  /* respiro e título menores nas seções que descem */
+  .sec:not([data-lado]){padding:46px 0}
+  .sec:not([data-lado]) .cabeca{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;margin-bottom:20px}
+  .sec:not([data-lado]) .sobre{grid-column:1;grid-row:1;min-width:0;gap:8px;font-size:.72rem;letter-spacing:.08em;white-space:nowrap}
+  .sec:not([data-lado]) .sobre span{width:30px;height:30px;flex:none}
+  .sec:not([data-lado]) .secao-mais{grid-column:2;grid-row:1;margin:0}
+  .sec:not([data-lado]) .secao-mais .mais{font-size:.76rem;min-height:32px;padding:2px 12px;white-space:nowrap}
+  .sec:not([data-lado]) .titulo{grid-column:1/-1;font-size:1.7rem;margin:10px 0 6px}
+  .sec:not([data-lado]) .chamada{grid-column:1/-1;font-size:.95rem;line-height:1.45}
+
+  /* por que aqui, estrutura e serviços: foto de um lado, texto do outro, alternando */
+  :is(#porque,#estrutura,#servicos):not([data-lado]) :is(.grade,.pista,.pilha){display:flex;flex-direction:column;gap:14px}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao{flex-direction:row;align-items:stretch}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) :is(.grade>.cartao:nth-child(even),.pista>.cartao:nth-child(even),.pilha-item:nth-child(even)>.cartao){flex-direction:row-reverse}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao .cartao-foto{width:39%;flex:none;aspect-ratio:auto;min-height:138px}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao .cartao-foto img{object-position:50% 40%}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao .cartao-texto{flex:1;min-width:0;justify-content:center;padding:6px 8px 4px 12px;gap:3px}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) :is(.grade>.cartao:nth-child(even),.pista>.cartao:nth-child(even),.pilha-item:nth-child(even)>.cartao) .cartao-texto{padding:6px 12px 4px 8px}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao h3{font-size:1.14rem}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao .etiqueta{font-size:.62rem;letter-spacing:.07em}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao .cartao-texto p:not(.etiqueta){font-size:.84rem;line-height:1.35}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .cartao .cartao-texto .mais{font-size:.82rem;min-height:28px;margin-top:2px;padding:0;border:0;border-radius:0}
+  :is(#porque,#estrutura,#servicos):not([data-lado]) .ilus{font-size:.56rem;right:4px;bottom:4px;padding:2px 7px;white-space:nowrap}
+
+  /* gatos / creche: cartões pequenos em duas colunas (o que sobrar sozinho ocupa a linha) */
+  .sec.voa:not([data-lado]) .grade{grid-template-columns:1fr 1fr;gap:14px}
+  .sec.voa:not([data-lado]) .cartao .cartao-foto{aspect-ratio:1}
+  .sec.voa:not([data-lado]) .cartao .cartao-texto{padding:8px 6px 2px;gap:2px}
+  .sec.voa:not([data-lado]) .cartao h3{font-size:1.02rem}
+  .sec.voa:not([data-lado]) .cartao .etiqueta{font-size:.62rem}
+  .sec.voa:not([data-lado]) .cartao .cartao-texto p:not(.etiqueta){font-size:.8rem;line-height:1.3}
+  .sec.voa:not([data-lado]) .cartao .mais{font-size:.78rem;min-height:28px}
+  .sec.voa:not([data-lado]) .ilus{font-size:.56rem;right:4px;bottom:4px;padding:2px 7px;white-space:nowrap}
+  .sec.voa:not([data-lado]) .grade>.cartao:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+  .sec.voa:not([data-lado]) .grade>.cartao:last-child:nth-child(odd) .cartao-foto{width:46%;flex:none;aspect-ratio:auto;min-height:140px}
+  .sec.voa:not([data-lado]) .grade>.cartao:last-child:nth-child(odd) .cartao-texto{flex:1;justify-content:center;padding-left:12px}
+
+  /* perguntas: duas por linha */
+  #visita .perguntas{grid-template-columns:1fr 1fr;gap:14px}
+  #visita .pergunta{padding:12px 11px 6px;gap:6px}
+  #visita .pergunta .num{font-size:5rem;right:6px;top:-12px}
+  #visita .pergunta h3{font-size:1.02rem;max-width:100%;margin-top:30px}
+  #visita .pergunta p{font-size:.8rem;line-height:1.35}
+  #visita .pergunta .mais{font-size:.78rem;min-height:28px}
+  #visita .centro{margin-top:24px}
+
+  /* reserva: passos em dois por linha e formulário mais baixo */
+  #reserva .passos-reserva{grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+  #reserva .passos-reserva .cartao-foto{aspect-ratio:16/10}
+  #reserva .passos-reserva .cartao-texto{padding:8px 6px 2px;gap:2px}
+  #reserva .passos-reserva h3{font-size:1rem}
+  #reserva .passos-reserva .etiqueta{font-size:.62rem}
+  #reserva .passos-reserva p:not(.etiqueta){font-size:.8rem;line-height:1.3}
+  #reserva .passos-reserva .mais{font-size:.78rem;min-height:28px}
+  #reserva .passos-reserva .ilus{font-size:.56rem;right:4px;bottom:4px;padding:2px 7px;white-space:nowrap}
+  #reserva .pedido-foto{min-height:120px}
+  #reserva .pedido{grid-template-columns:minmax(0,1fr)}
+  #reserva .pedido-campos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px;padding:12px 6px 6px;min-width:0}
+  #reserva .pedido label,#reserva .pedido fieldset{min-width:0}
+  /* com cinco campos (cães e gatos), o nome ocupa a linha inteira */
+  #reserva .pedido-campos:has(>label:nth-of-type(5))>label:first-of-type{grid-column:1/-1}
+  #reserva .pedido-campos h3{font-size:1.45rem}
+  #reserva .pedido input:not([type=checkbox]),#reserva .pedido select{height:44px;padding:0 8px;font-size:1rem}
+  #reserva .pedido fieldset{padding:6px 10px;gap:4px 16px}
+  #reserva .pedido input[type=date]{font-size:.86rem;padding:0 5px}
+
+  @media (max-width:360px){.sec:not([data-lado]) .sobre{white-space:normal;line-height:1.3}}
+
+  /* publicações e rodapé */
+  #instagram .car-insta{--alto:520px}
+  .rodape{padding:46px 0 30px}
+  .rodape .cabeca{margin-bottom:18px}
+  .rodape .titulo{font-size:1.7rem;margin:10px 0 6px}
+  .rodape .chamada{font-size:.95rem}
+  .rodape .car-aval{--alto:390px}
+  .pe{margin-top:22px;gap:18px}
+  .contato{padding:16px;gap:10px}
+  .pe-logo{width:132px;padding:10px}
+  .contato li{margin-bottom:6px;font-size:.92rem;line-height:1.35}
+  .insta-link svg{width:42px;height:42px}
+  .mapa{min-height:250px}
+  .fim{margin-top:24px}
+}

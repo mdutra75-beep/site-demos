@@ -368,6 +368,47 @@ html.pista-on .pista .cartao-texto{flex:none;padding:12px 10px 4px;gap:4px}
 .janela.imovel-aberto .j-acoes{position:sticky;bottom:calc(-1 * clamp(16px,2.6vw,30px));background:var(--papel);padding:10px 4px 14px;margin:auto -4px calc(-1 * clamp(16px,2.6vw,30px) + 6px);z-index:2;box-shadow:0 -12px 14px -12px rgba(36,23,19,.35)}
 .janela.imovel-aberto .j-corpo h2{font-size:clamp(1.35rem,2.1vw,1.75rem)}
 html.travado{overflow:hidden}
+/* ---------- celular: faixas que deslizam de lado (imóveis, bairros, como comprar, Itapoá) ---------- */
+.posicao{display:none}
+@media (max-width:639px){
+  .resultados,.pista,.linha ol,#itapoa .quatro{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:none;width:auto;margin-inline:-20px;padding:6px 20px 20px;gap:16px}
+  .resultados::-webkit-scrollbar,.pista::-webkit-scrollbar,.linha ol::-webkit-scrollbar,#itapoa .quatro::-webkit-scrollbar{display:none}
+  .pista,.linha ol,#itapoa .quatro{display:flex;flex-direction:row;align-items:stretch}
+  .pista{margin-inline:0}
+  .pista>*,.linha ol>*,#itapoa .quatro>*{flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+  .linha .trilha{display:none}
+  .passo{align-items:stretch}
+
+  /* a sombra grande seria cortada na borda da faixa: usa só a sombra curta */
+  .resultados .moldura,.pista .moldura,.linha ol .moldura,#itapoa .quatro .moldura{box-shadow:5px 5px 0 -1px rgba(168,100,59,.22)}
+
+  /* cartões de imóvel compactos, para as 2 linhas caberem juntas na tela */
+  .resultados{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:min(66vw,270px);gap:12px 14px}
+  .resultados>*{min-width:0;scroll-snap-align:start}
+  .resultados .moldura{padding:7px}
+  .resultados .cartao-foto{aspect-ratio:16/9}
+  .resultados .cartao-texto{padding:7px 6px 0;gap:2px}
+  .resultados .etiqueta{font-size:.58rem}
+  .resultados .preco{font-size:1.22rem;line-height:1.15}
+  .resultados h3{font-size:.9rem;line-height:1.22;height:2.44em}
+  .resultados .local{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .resultados .ficha{gap:4px;height:21px;overflow:hidden;margin-top:2px}
+  .resultados .ficha li{font-size:.68rem;line-height:21px;padding:0 7px;white-space:nowrap}
+  .resultados .selos{left:7px;top:7px}
+  .resultados .selos span{font-size:.58rem;padding:2px 7px}
+  .resultados .coracao{right:7px;top:7px;width:34px;height:34px;font-size:1.1rem}
+  .resultados .troca{width:30px;height:30px;margin-top:-15px;font-size:1.15rem}
+  .resultados .contador{right:7px;bottom:7px;font-size:.66rem}
+  .resultados .acoes{padding-top:2px}
+  .resultados .acoes a{width:36px;height:36px}
+  .resultados .acoes svg{width:20px;height:20px}
+
+  .posicao{display:flex;align-items:center;gap:14px;margin-top:2px;font-weight:800;font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap}
+  .pista+.posicao{margin-inline:20px}
+  .posicao i{flex:1;position:relative;height:4px;border-radius:9px;background:rgba(168,100,59,.3)}
+  .posicao b{position:absolute;top:0;bottom:0;left:var(--ini,0);width:var(--tam,20%);border-radius:9px;background:var(--cobre)}
+  .linha .posicao b::after{content:"⌂";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--cafe);color:var(--cobre-claro);border:1.5px solid var(--cobre);display:grid;place-items:center;font-size:16px;line-height:1}
+}
 html:not(.js) .det[hidden]{display:block!important}
 html:not(.js) .menu{visibility:visible;opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}

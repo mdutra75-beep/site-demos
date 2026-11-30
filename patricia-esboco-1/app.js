@@ -29,6 +29,7 @@
   };
   const form = $('#filtros'), rapida = $('#rapida'), grade = $('#resultados');
   let favoritos = new Set(), achados = [], mostrados = 0;
+  const celular = matchMedia('(max-width:639px)'), medidas = []; // no celular, algumas seções deslizam de lado
   try { favoritos = new Set(JSON.parse(localStorage.getItem('pc-favoritos') || '[]')); } catch (e) { /* sem armazenamento */ }
 
   const opcoes = (sel, lista, atual, primeiro) => {
@@ -120,11 +121,15 @@
   let espera;
   const atualizaRolagem = () => { clearTimeout(espera); espera = setTimeout(() => window.ScrollTrigger?.refresh(), 350); };
   const maisCartoes = (primeira) => {
-    const lote = achados.slice(mostrados, mostrados + (primeira ? 9 : 12));
+    // celular: 2 linhas de 10 por vez; telas maiores: grade de 9 e depois 12
+    const lote = achados.slice(mostrados, mostrados + (celular.matches ? 20 : primeira ? 9 : 12));
     grade.insertAdjacentHTML('beforeend', lote.map(cartaoImovel).join(''));
     mostrados += lote.length;
     const novos = [...grade.children].slice(-lote.length);
-    if (!calmo && lote.length) novos.forEach((c, i) => c.animate([{ opacity: 0, transform: `translateY(60px) rotate(${(i % 3 - 1) * 3}deg) scale(.92)` }, { opacity: 1, transform: 'none' }], { duration: 620, delay: Math.min(i, 8) * 70, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+    if (primeira) grade.scrollLeft = 0;
+    else if (celular.matches && lote.length) grade.scrollTo({ left: novos[0].offsetLeft - 20, behavior: calmo ? 'auto' : 'smooth' }); // leva até os que acabaram de entrar
+    if (!calmo && lote.length) novos.forEach((c, i) => c.animate([{ opacity: 0, transform: celular.matches ? 'scale(.9)' : `translateY(60px) rotate(${(i % 3 - 1) * 3}deg) scale(.92)` }, { opacity: 1, transform: 'none' }], { duration: 620, delay: Math.min(i, 8) * 70, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+    medidas.forEach(m => m());
     const resta = achados.length - mostrados, b = $('#mostrar-mais');
     b.hidden = !resta; b.textContent = `Mostrar mais imóveis (restam ${resta})`;
     atualizaRolagem();
@@ -428,6 +433,22 @@
   const marca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('a', menu).forEach(a => a.classList.toggle('ativo', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main section, footer').forEach(s => marca.observe(s));
 
+  /* ---------- celular: barra que mostra a posição em cada faixa que desliza ---------- */
+  const FAIXAS = '.resultados, .pista, .linha ol, #itapoa .quatro';
+  $$(FAIXAS).forEach(t => {
+    t.insertAdjacentHTML('afterend', '<div class="posicao" aria-hidden="true"><i><b></b></i><span>Deslize →</span></div>');
+    const p = t.nextElementSibling;
+    const mede = () => {
+      const total = t.scrollWidth || 1, ve = t.clientWidth;
+      p.hidden = total - ve < 8;
+      p.style.setProperty('--tam', `${ve / total * 100}%`);
+      p.style.setProperty('--ini', `${t.scrollLeft / total * 100}%`);
+    };
+    t.addEventListener('scroll', mede, { passive: true });
+    new ResizeObserver(mede).observe(t);
+    medidas.push(mede);
+  });
+
   opcoesRapida();
   busca();
 
@@ -465,12 +486,13 @@
   });
   entre('.filtros', { y: 80, scale: .94 }, {}, { end: 'top 70%' });
   $$('#selecoes .cartao').forEach((c, i) => entre(c, { y: 90 + (i % 3) * 50, rotate: (i % 3 - 1) * 4 }));
-  $$('#itapoa .cartao').forEach((c, i) => entre(c, { y: 70 + i * 40, rotate: (i % 2 ? 4 : -4) }));
+  if (celular.matches) $$('.pista, .linha ol, #itapoa .quatro').forEach(t => entre(t, { x: 90 }, {}, { end: 'top 66%' }));
+  else $$('#itapoa .cartao').forEach((c, i) => entre(c, { y: 70 + i * 40, rotate: (i % 2 ? 4 : -4) }));
   $$('.cartao-foto img').forEach(i => {
     if (i.closest('.pista') || i.closest('.pilha') || i.closest('.resultados')) return;
     gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.closest('.cartao'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  $$('.passo').forEach((p, i) => {
+  if (!celular.matches) $$('.passo').forEach((p, i) => {
     const lado = matchMedia('(max-width:900px)').matches ? 1 : (i % 2 ? 1 : -1);
     entre($('.cartao', p), { x: lado * 90, rotate: lado * 3 }, {}, { trigger: p });
     entre($('.marca', p), { y: 90, scale: .6 }, {}, { trigger: p, end: 'top 45%' });
@@ -497,7 +519,7 @@
     gsap.from('.pista .cartao', { y: 120, rotate: 5, stagger: .08, ease: 'power3.out', duration: .9, clearProps: 'transform', scrollTrigger: { trigger: '.pista-janela', start: 'top 60%' } });
     return () => { raiz.classList.remove('pista-on'); gsap.set(pista, { clearProps: 'transform' }); };
   });
-  mm.add('(max-width:900px), (max-height:559px)', () => { $$('.pista .cartao').forEach((c, i) => entre(c, { x: (i % 2 ? 1 : -1) * 70, rotate: (i % 2 ? 3 : -3) })); });
+  mm.add('(min-width:640px) and (max-width:900px), (min-width:640px) and (max-height:559px)', () => { $$('.pista .cartao').forEach((c, i) => entre(c, { x: (i % 2 ? 1 : -1) * 70, rotate: (i % 2 ? 3 : -3) })); });
   mm.add('(min-width:801px) and (min-height:540px)', () => {
     const itens = $$('.pilha-item');
     itens.forEach((el, i) => {

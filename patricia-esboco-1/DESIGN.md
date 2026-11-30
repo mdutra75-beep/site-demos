@@ -9,6 +9,11 @@ Abertura (vídeo + busca rápida) → 01 Busca com filtros → 02 Seleções →
 → 04 Como comprar → 05 Serviços → 06 Por que Itapoá → 07 Quem somos → 08 Procurar ou anunciar
 → 09 Instagram → rodapé com avaliações, contatos e mapa.
 
+## Celular (até 639 px), desde 30/11
+- Deslizam de lado com o dedo, com barra de posição: imóveis encontrados (2 linhas; 10 por linha, e "mostrar mais"
+  acrescenta 20 e leva até eles), bairros, como comprar (a casinha anda na barra) e por que Itapoá.
+- Telas maiores continuam como antes. Versão anterior marcada no Git: `patricia-antes-deslizar`.
+
 ## Busca
 - `imoveis.js`: lista (um imóvel por linha). `im/<referência>.json`: descrição, fotos, comodidades e mapa.
 - Filtros: finalidade, texto/código, tipo, bairro, preço, quartos, suítes, vagas, distância do mar, banheiros,

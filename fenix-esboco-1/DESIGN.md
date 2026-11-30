@@ -29,3 +29,5 @@ Tipografia: Baloo 2 + Nunito (igual ao IEPI). Logo: `assets/logo.png` (do site a
 **27/11/2026:** a seção e o item de menu "Filosofia" (frases em carrossel) saíram a pedido do cliente; o conteúdo está em "Sistema Anglo".
 
 **27/11/2026:** corrigido corte dos cartões de Diferenciais em telas baixas (notebook com zoom) ou com título maior: a foto encolhe para o texto caber; se nem assim couber, os cartões aparecem em linhas.
+
+**30/11/2026 (pedido do cliente):** paleta trocada para o vermelho e o amarelo da logo (substitui a tabela acima): vermelho de base `#A8240E` (fundo escuro `#5E1305`), vermelho de destaque `#D23417`, amarelo `#F5C038`, amarelos claros `#FCE9AE` e `#FFF6DA`, texto `#2E100A`. Cartão do Arraiá retirado do bloco "Fê e as datas especiais" (ficaram três fotos).

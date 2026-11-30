@@ -50,6 +50,7 @@
   #reserva .pedido-campos h3{font-size:1.45rem}
   #reserva .pedido input:not([type=checkbox]),#reserva .pedido select{height:44px;padding:0 8px;font-size:1rem}
   #reserva .pedido fieldset{padding:6px 10px;gap:4px 16px}
+  #reserva .pedido input[type=date]{font-size:.86rem;padding:0 5px}
 
   /* publicações e rodapé */
   #instagram .car-insta{--alto:520px}

@@ -6,7 +6,7 @@ Segue o padrão definido no Ponto 1 (ver `../PADRAO.md`), com identidade própri
 - Logo: dente em cinza com um fio ortodôntico verde-água. Verde da marca ≈ `#3a9a80`.
 - Clima: acolhedor, familiar, claro. Nada de "clínica fria": cores suaves, formas arredondadas (arco/pílula), foto de pessoas.
 - Títulos em serifa suave (Fraunces); texto em Manrope.
-- Forma-assinatura: o **arco** (topo arredondado), vindo do primeiro esboço. Aparece na moldura do hero e na foto da "experiência".
+- Forma-assinatura: o **arco** (topo arredondado), vindo do primeiro esboço. Aparece na foto da "experiência".
 
 ## Paleta
 | Token | Valor | Uso |
@@ -19,7 +19,7 @@ Segue o padrão definido no Ponto 1 (ver `../PADRAO.md`), com identidade própri
 | --gold | #e7c878 | detalhe raro (1 por tela) |
 
 ## Movimento (mesmo vocabulário do Ponto 1, com timbre mais suave)
-1. **Moldura em arco que abre** (hero, com o vídeo da clínica).
+1. **Vídeo em tela cheia no hero**, no fundo desde o início, sem moldura nem abertura por rolagem (computador e celular).
 2. **Frase que acende** palavra por palavra.
 3. **Experiência por rolagem**: foto em arco que troca por revelação de baixo para cima, com o texto.
 4. **Faixas fixas**: cada faixa de tratamentos fica parada no meio e anda de lado 1 pra 1 com a rolagem (todos os cards aparecem inteiros).

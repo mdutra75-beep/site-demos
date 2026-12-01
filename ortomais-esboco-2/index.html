@@ -29,9 +29,9 @@ header .btn{padding:12px 20px;background:#fff;color:var(--ink);box-shadow:none}h
 
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--ink);color:#fff}
-.frame{position:absolute;inset:0;will-change:clip-path;background:var(--ink2);overflow:hidden}
-.frame .vid{position:absolute;inset:0;overflow:hidden}
-.frame iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.frame{position:absolute;inset:0;background:var(--ink2);overflow:hidden}
+.frame .vid{position:absolute;inset:0;overflow:hidden;container-type:size}
+.frame iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);border:0;pointer-events:none}
 .frame .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,32,31,.82),rgba(8,32,31,.4) 58%,rgba(8,32,31,.18))}
 .hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:92px 0 56px}
 .hero .eyebrow{color:#a9e2d5;margin-bottom:clamp(14px,3vh,30px)}
@@ -204,7 +204,7 @@ dialog{width:100%;max-width:100%;max-height:92vh;max-height:92dvh;margin:auto 0 
 
 <main>
 <section class="hero" id="inicio">
- <div class="frame" id="frame"><div class="vid"><iframe src="https://player.vimeo.com/video/882747213?background=1&autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0" title="Vídeo ilustrativo da clínica" allow="autoplay; fullscreen" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><div class="shade"></div></div>
+ <div class="frame" id="frame"><div class="vid"><iframe src="https://player.vimeo.com/video/882747213?background=1&autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0" title="Vídeo ilustrativo da clínica" allow="autoplay; fullscreen" tabindex="-1" aria-hidden="true"></iframe></div><div class="shade"></div></div>
  <div class="wrap hero-in">
   <div class="eyebrow">Odontologia desde 2005 · Curitiba</div>
   <h1 class="serif" aria-label="Um sorriso bem cuidado acompanha a vida inteira."><span class="l"><span>Um sorriso</span></span><span class="l"><span>bem cuidado</span></span><span class="l"><span><em>acompanha</em></span></span><span class="l"><span>a vida inteira.</span></span></h1>
@@ -377,12 +377,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
  const mm=gsap.matchMedia();
  mm.add({desk:'(min-width:901px)',mob:'(max-width:900px)'},ctx=>{
   const {desk}=ctx.conditions;
-  /* 1 hero: moldura em arco que abre */
+  /* 1 hero: vídeo em tela cheia desde o início; só o texto entra em movimento */
   gsap.from('.hero h1 .l span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.1,delay:.15});
   gsap.from('.hero .eyebrow,.hero p,.hero .cta',{opacity:0,y:24,duration:.9,ease:'power3.out',stagger:.1,delay:.55});
-  gsap.set('#frame',{clipPath:desk?'inset(13% 4% 13% 52% round 280px 280px 30px 30px)':'inset(40% 7% 7% 7% round 220px 220px 26px 26px)'});
-  gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=90%',scrub:.6,pin:true,anticipatePin:1}})
-   .to('#frame',{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',ease:'none'},0).to('.scroll-hint',{opacity:0},0);
   /* 2 manifesto */
   gsap.to('.manifesto .w',{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'.manifesto p',start:'top 78%',end:'bottom 45%',scrub:true}});
   /* 3 experiência: foto em arco troca por revelação de baixo pra cima */

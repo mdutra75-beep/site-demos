@@ -119,7 +119,6 @@ h1,h2,h3{font-family:var(--titulo);line-height:1.08;font-weight:800;letter-spaci
 .cimg{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--papel)}
 .cimg img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s}
 .card:hover .cimg img{scale:1.05}
-.exemplo{position:absolute;top:10px;left:10px;background:var(--amarelo);color:var(--indigo);font-family:var(--titulo);font-weight:800;font-size:.7rem;letter-spacing:.12em;padding:3px 10px;border-radius:99px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);z-index:2}
 .card:hover{translate:0 -8px}
 .card .n{font-family:var(--titulo);font-weight:800;font-size:.95rem;opacity:.75}
 .card h3{font-size:clamp(1.5rem,2.2vw,2.05rem);margin:.2em 0 .3em}
@@ -314,8 +313,6 @@ dialog[open]{display:flex;flex-direction:column;max-height:92vh}
 dialog[open]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .dlg-corpo{flex:none;overflow:visible;min-height:auto}
 .dlg-pe{position:sticky;bottom:0;background:#fff;box-shadow:0 -12px 18px -14px rgba(94,19,5,.35)}
-.aviso-ex{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:700;color:#6B4A43}
-.exemplo-i{background:var(--amarelo);color:var(--indigo);font-family:var(--titulo);font-weight:800;font-size:.7rem;letter-spacing:.12em;padding:3px 10px;border-radius:99px}
 
 @media (max-width:560px){
   .est-grid{gap:12px}
@@ -371,22 +368,12 @@ dialog[open]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scroll
 .rodape .rodape-form{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,70px);align-items:start;padding-right:var(--gut);padding-block:30px 46px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:30px}
 .rodape .eyebrow{color:var(--amarelo)}
 .rodape h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-top:.3em;max-width:11em}
-#form-contato{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#form-contato label{display:grid;gap:6px;font-weight:800;font-size:.95rem}
-#form-contato .largo,#form-contato .btn,.form-aviso{grid-column:1/-1}
-#form-contato input{font:inherit;width:100%;min-width:0;padding:.8em 1em;border-radius:14px;border:2px solid transparent;background:#fff;color:var(--tinta)}
-#form-contato input:focus{outline:0;border-color:var(--amarelo)}
-#form-contato .btn{border:0;cursor:pointer;justify-self:start;white-space:normal;text-align:center}
-.form-aviso{background:var(--papel);color:var(--indigo);border-radius:14px;padding:14px 18px;font-weight:700}
-.form-aviso[hidden]{display:none}
 
 @media (max-width:980px){
   .anglo-cab,.anglo-ensinar,.aluno-topo,.aluno-cards,.rodape .rodape-form{grid-template-columns:minmax(0,1fr)}
   .anglo figure{rotate:0deg}
 }
 @media (max-width:560px){
-  #form-contato{grid-template-columns:1fr}
-  #form-contato .btn{justify-self:stretch}
   .anglo summary{padding:16px 18px;gap:10px}
   .anglo details>div{padding:0 18px 20px}
   .plurall{gap:14px;padding-right:18px}

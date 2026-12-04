@@ -56,12 +56,7 @@
     $('#dlg-titulo').textContent = $('h4', el).textContent;
     $('#dlg-rotulo').textContent = el.getAttribute('data-rotulo') || '';
     var img = $('#dlg-img'); img.src = el.getAttribute('data-img'); img.alt = $('h4', el).textContent;
-    $('#dlg-ex').style.display = el.hasAttribute('data-ex') ? '' : 'none';
     var corpo = $('#dlg-corpo'); corpo.textContent = '';
-    var av = document.createElement('p'); av.className = 'aviso-ex';
-    var chip = document.createElement('span'); chip.className = 'exemplo-i'; chip.textContent = 'EXEMPLO';
-    av.appendChild(chip); av.appendChild(document.createTextNode(' Texto de apoio baseado no site da escola, a ser revisado por ela.'));
-    corpo.appendChild(av);
     $$('p, ul', el).forEach(function (n) { corpo.appendChild(n.cloneNode(true)); });
     var unico = grupoAtual.length < 2;
     $('#dlg-ant').style.display = $('#dlg-prox').style.display = unico ? 'none' : '';
